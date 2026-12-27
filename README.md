@@ -8,7 +8,7 @@ Explore 4D flow MRI, trace streamlines and measure flow in your browser.
 
 **[Try it online](https://associatedprimeideal.github.io/4DFlow_DicomViewer/)**
 
-<a href="assets/4D-Flow-Viewer.mp4?raw=true"><img src="assets/cover.png" alt="Watch the 10-second 4D Flow Viewer demo" width="680"></a>
+<a href="https://associatedprimeideal.github.io/4DFlow_DicomViewer/4D-Flow-Viewer.mp4"><img src="assets/cover.png" alt="Watch the 10-second 4D Flow Viewer demo" width="680"></a>
 
 </div>
 

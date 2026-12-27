@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: 24
       - run: node build.cjs
+      - run: cp assets/4D-Flow-Viewer.mp4 web/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
