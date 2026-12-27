@@ -1,0 +1,20 @@
+#renderInputs .lineControls{padding-bottom:15px}
+#renderInputs .lineHeading{margin:14px 0 9px;font-size:14px}
+#renderInputs .colorChoice{display:grid;grid-template-columns:1fr 42px 96px;gap:9px;margin:2px 0}
+#renderInputs .colorChoice i{height:6px;border-radius:4px;box-shadow:inset 0 0 0 1px #0001}
+#renderInputs .colorChoice select{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#advancedRender{margin-top:14px;border-top:1px solid var(--line)}
+#advancedRender summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:580;font-size:14px;list-style:none;padding:15px 0 12px}
+#advancedRender summary::-webkit-details-marker{display:none}
+#advancedRender summary::after{content:'';width:6px;height:6px;transform:rotate(45deg);border-right:1.8px solid;border-bottom:1.8px solid;color:#727278;margin-right:6px}
+#advancedRender[open] summary::after{transform:rotate(225deg)}
+#advancedRender .seg{padding:3px;background:#f1f1f4;border-radius:10px;margin-bottom:12px}
+#advancedRender .seg button{flex:1;font-size:12px;padding:4px 8px;min-height:26px}
+#advancedRender .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+#advancedRender .renderDetail>div{margin-top:6px}
+#advancedRender .renderDetail label:has(input[type=checkbox]){justify-content:flex-start;cursor:pointer;min-height:29px}
+#advancedRender input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:var(--accent)}
+#right:not(.review) .slice .panehead{align-items:center;position:relative;flex-wrap:wrap;gap:1px 6px}
+#right:not(.review) .slice .panehead small{font-size:11px}
+#right:not(.review) .slice h2:has(option[value=through]:checked)::after{content:none}
+#right:not(.review) .slice .panehead select{max-width:100%}

@@ -1,0 +1,109 @@
+header{padding-block:9px;min-height:66px}
+#caseInfo{display:flex;align-items:center;gap:10px;padding:0 5px;text-align:left}
+#caseInfo img{width:47px;height:47px;object-fit:contain}
+#caseInfo #studyMeta{display:flex;flex-direction:column;justify-content:center;gap:3px;color:var(--ink);max-width:max(140px,22vw);margin-top:0}
+#studyMeta b{font-size:15px;font-weight:600;letter-spacing:-.02em}
+#studyMeta small{color:var(--sub);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studyMeta:empty{display:none!important}
+.threehead{flex-wrap:wrap}
+.scan select{background-color:#2b2b2d;color:#fafafa;border:none;font-weight:540;border-radius:16px;font-size:13px;padding-left:12px;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23efefef' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m3 5 3 3 3-3'/%3E%3C/svg%3E")}
+#renderType{max-width:142px}
+.renderBar{padding:4px 14px;gap:4px}.renderBar button{font-size:12px;min-height:30px;padding:5px 8px;border-radius:15px;color:#d9d9dc}
+.renderBar button svg{height:16px;width:16px}.renderBar #overlay{border:1px solid #454548}
+.renderBar #overlay[aria-pressed=true]{color:white;background:#ffffff2e;border-color:#a6a6ad}
+#vectorStatus{position:absolute;left:16px;top:10px;max-width:84%;font-size:11px;color:#f9d9af;background:#1118;padding:3px 7px;border-radius:6px;pointer-events:none}
+#bar{right:10px}
+#renderSheet{background:white;box-shadow:var(--shadow);width:278px;min-height:0;flex-shrink:0;display:flex;flex-direction:column;border-radius:17px;overflow:hidden}
+#renderSheet .title{padding:12px 15px;border-bottom:1px solid var(--line)}
+#renderInputs{padding:0 16px 12px;overflow:auto}
+#renderInputs h3,.dirGrid h3{margin:16px 0 8px;font-size:13px;color:var(--sub);font-weight:500}
+#renderInputs label{font-size:13px;min-height:24px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#renderInputs select{font-size:13px;min-width:106px;margin:3px 0}
+#renderInputs input{width:100%;--done:#e66030}
+#renderInputs output{color:#64646a;font-size:12px}
+#measure{flex-basis:clamp(255px,37%,364px)}
+#measure #controls{padding-block:6px}
+#measure .charthead{padding-block:6px 2px}
+#startRoi{position:absolute;inset:0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:1;pointer-events:none;text-align:center;color:var(--sub);font-size:13px}
+#startRoi button{color:#bb461d;background:#fff1e9;pointer-events:auto}
+#probe{font-size:12px;gap:5px;padding-inline:11px}
+#probe #phaseMap{margin-left:auto;font-size:12px}
+#probe #vector{margin-left:8px}
+#probe button{font-size:12px}
+#viewsBox{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 44px;grid-template-columns:minmax(0,1fr);gap:8px}
+#viewsBox.triplanar{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
+#mprSide{display:grid;gap:8px;grid-template-rows:repeat(2,minmax(0,1fr));min-width:0;min-height:0}
+#mprSide canvas{cursor:crosshair}
+#mprTools{background:white;box-shadow:var(--shadow);grid-column:1/-1;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:13px;min-width:0}
+#mprState{color:var(--sub);font-size:12px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stackLabel{min-width:80px}
+#rawLabel{position:absolute;left:10px;top:4px;font-size:12px;background:#2229;color:#ebc988;padding:4px;border-radius:6px;pointer-events:none}
+#toggleMpr{background:#ffffff1a;border-radius:20px;font-size:12px;padding-inline:10px}
+#toggleMpr[aria-pressed=true]{color:#111;background:#eee}
+.libtitle{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.dirGrid>div{display:grid;grid-template-columns:94px minmax(120px,1fr) 36px;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+.dirGrid button{color:#444;font-size:20px;line-height:1;padding:4px}
+#body .checkBox{display:flex;align-items:flex-start;justify-content:flex-start;gap:7px;color:#555;font-size:13px}
+#body .checkBox input{accent-color:var(--accent)}
+.modalActions{justify-content:flex-end;margin-top:14px}
+#openPanel+.actions button{min-height:44px}
+#layout:has(#inspector:not([hidden])) #measure,#layout:has(#renderSheet:not([hidden])) #measure{flex-basis:clamp(278px,40%,360px)}
+#layout:has(#renderSheet:not([hidden])) #controls{flex-wrap:wrap}
+#layout:has(#renderSheet:not([hidden])) #shapeText{display:none}
+#layout:has(#renderSheet:not([hidden])) #flowSpace{grid-template-columns:40fr 60fr}
+#layout #flowSpace.full,#layout #flowSpace.focus{grid-template-columns:1fr}
+@media(max-width:1280px){#mapping span{display:none}nav.seg button{padding:7px 12px}#layout:has(#renderSheet:not([hidden])) #probe #pixel{display:none}}
+@media(max-width:1130px){#renderSheet{position:fixed;z-index:6;right:8px;top:75px;bottom:10px;box-shadow:0 10px 60px #0004}.threehead{gap:4px!important}#caseInfo #studyMeta{max-width:160px}#caseInfo #studyMeta small{font-size:11px}}
+@media(min-width:736px) and (max-width:960px){#studyMeta small{display:none}#studyMeta b{font-size:11px}#caseInfo #studyMeta{max-width:94px;text-overflow:ellipsis}nav.seg button{font-size:12px;padding-inline:8px}#mapping,#tags,#export{padding-inline:6px}#renderType{font-size:11px}#viewsBox.triplanar{grid-template-columns:1fr 1fr}#probe #pixel{display:none}#app{min-height:735px}}
+@media(max-width:735px){#caseInfo{padding-inline:0;gap:4px}#caseInfo img{width:39px;height:39px}#caseInfo #studyMeta{max-width:118px}#studyMeta small{font-size:10px!important}#studyMeta b{font-size:12px}#studyMeta>*{overflow:hidden;text-overflow:ellipsis}nav.seg button{font-size:12px;padding-inline:4px}.threehead .group{gap:1px}#renderType{font-size:12px;max-width:125px}#renderSheet{top:8px}#viewsBox{height:64vh;min-height:410px}#viewsBox.triplanar{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) 42px;height:83vh;min-height:530px}#rawSpace .scan{height:auto}#mprSide{grid-template-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr))}#mprTools{gap:3px;padding-inline:5px}#mprState{max-width:28%;font-size:10px}#measure{flex-basis:288px}#library{padding:3px 7px}.libtitle:has(button[hidden]){display:none}#probe #pixel{display:none}.panehead #sourceDims{font-size:10px}#status{padding-bottom:10px}#bar{bottom:39px}#bar i{height:61px}#locator{height:clamp(330px,52vh,500px)}#startRoi{font-size:12px;gap:3px}#rawSpace #dicomView h2{max-width:160px;font-size:11px}}
+@media(max-width:380px){#caseInfo #studyMeta{max-width:75px} #mapping{padding-inline:3px}#controls{gap:3px}}
+
+.preBox{margin-top:auto;display:grid;gap:4px;padding:0 3px}
+.preBox:has(button[hidden]){display:none}
+#preProgress{text-align:center;font-size:11px}
+#loadStudy{background:#f1f1f3;font-size:13px}
+@media(max-width:735px){#library:has(#loadStudy:not([hidden])){max-height:198px}.preBox{display:flex;justify-content:space-between;align-items:center;gap:5px}}
+
+#probe #phaseStyle{margin-left:auto;font-size:12px}
+#probe #phaseStyle:not([hidden])+#phaseMap{margin-left:0}
+#probe select{max-width:146px}
+.renderBar{flex-wrap:wrap;gap:4px;padding-inline:10px}
+.renderBar #lines2D{border:1px solid #454548}
+.renderBar #lines2D[aria-pressed=true]{color:white;background:#ffffff2e;border-color:#a6a6ad}
+#projectBox{touch-action:none}
+
+#flowSpace{container-name:flow;container-type:inline-size}
+@container flow (max-width:1250px){.renderBar button{padding-inline:6px;font-size:11px}.renderBar #mapRead{display:none}#probe #pixel{display:none}}
+@container flow (max-width:1040px){.renderBar{padding-inline:5px;gap:2px}.renderBar button#lines2D svg,.renderBar button#overlay svg{display:none}#probe #vector{display:none}}
+#mapping.problem{color:#b42318;background:#feefed}
+#mappingAlert{background:#c32921;color:white;border-radius:50%;width:16px;line-height:16px;font-size:12px}
+#modal:has(#assignSeries){width:min(540px,95vw)}
+#body .mappingProblem{background:#fff1ef;color:#a92118;border-radius:9px;font-size:13px;padding:9px 12px;overflow-wrap:anywhere}
+#assignSeries summary{cursor:pointer;font-size:14px;font-weight:600}
+.roleRows{max-height:245px;overflow:auto;margin-top:8px}
+.roleRows>div,.mapBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px;border-bottom:1px solid var(--line)}
+#body .roleRows label,#body .mapBar label{margin:0;font-size:13px;align-items:center;overflow:hidden;gap:8px}
+.roleRows label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roleRows small{color:var(--sub);white-space:nowrap}
+.roleRows select{width:145px;flex:none;font-size:13px}
+.mapBar{padding:9px 0 12px}
+.mapBar input{width:82px;border:1px solid #ddd;border-radius:7px;padding:6px 7px}
+#body.rolesChanged>:not(#assignSeries):not(.mappingProblem){display:none}
+@media(max-width:760px){.roleRows small{display:none}}
+@media(max-width:540px){#tools{flex-wrap:wrap;justify-content:center}#body .mapBar label{flex-wrap:wrap}}
+
+#body summary{cursor:pointer}#body details+details summary{color:var(--sub);font-size:13px}
+#mouseGuide{display:flex;gap:clamp(10px,1.5vw,25px);font-size:12px;line-height:1.5;color:#696970;letter-spacing:0;margin-right:8px;align-items:center}
+#mouseGuide span{white-space:nowrap}#mouseGuide b{font-weight:580;color:#282830;margin-right:2px}
+#viewPlane{display:flex;flex-wrap:nowrap;padding:3px;margin-right:8px;background:#eeeef1}
+#viewPlane button{min-height:26px;font-size:12px;padding:4px 10px;border-radius:7px}
+#viewPlane button[aria-pressed=true]{background:#fff;box-shadow:var(--shadow);color:var(--ink)}
+#viewPlane button:disabled{cursor:help}#tools #windowBtn{color:#45454b}
+#probe{min-height:44px}#probe #phaseStyle,#probe #phaseMap{max-width:135px}
+@container flow (max-width:1370px){#probe #pixel{display:none}}
+@container flow (max-width:1110px){#probe #vector{display:none}#viewPlane button{padding-inline:7px}#probe select{padding-left:5px;max-width:113px}}
+@media(max-width:1120px){.toolbar{padding:6px 10px;gap:3px;flex-wrap:wrap;justify-content:center}#tools{display:contents}#mouseGuide{flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:3px 16px;margin:0}#mouseGuide+i{display:none}}
+@media(max-width:640px){#mouseGuide{font-size:11px;gap:3px 10px}#viewPlane{flex:auto;margin:0;justify-content:space-around}#viewPlane button{flex:1}#probe{gap:5px}}
+@container flow (max-width:930px){#viewPlane{flex:1 0 100%;margin-right:0}#viewPlane button{flex:1}#probe{justify-content:center}#probe #phaseStyle,#probe #phaseMap{margin-left:0}}
+#mapping.problem{padding-inline:8px}#body #assignSeries .roleRows select{min-width:132px}

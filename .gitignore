@@ -1,0 +1,11 @@
+/web/
+*.dcm
+*.DCM
+*.ima
+*.h5
+*.hdf5
+*.flow
+*.nii*
+*.index.json
+node_modules/
+.env*

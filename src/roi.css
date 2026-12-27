@@ -1,0 +1,73 @@
+#roiTools{display:flex;container-type:inline-size;align-items:center;gap:3px;min-width:0;min-height:42px;flex:0 0 42px;padding:4px 11px;color:var(--ink);font-size:13px;border-bottom:1px solid var(--line)}
+#roiTools button{gap:5px;min-height:30px;padding:5px 8px;border-radius:7px}
+#roiTools button svg{width:16px;height:16px}
+#measure #controls{flex-wrap:wrap;row-gap:4px}
+#autoTrackLabel{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;font-size:12px;white-space:nowrap;cursor:pointer}
+#autoTrack{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+#autoTrackLabel:has(:disabled){opacity:.48;cursor:default}
+#roiTools[aria-busy=true] #roi-track{color:#b43d11;background:#ffede3}
+#roiTools[aria-busy=true] #roi-track svg{animation:roiProgress 1.3s linear infinite}
+@keyframes roiProgress{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#roiTools[aria-busy=true] #roi-track svg{animation:none}}
+#controls #measureField{background:#ededf0;padding:2px;gap:1px;border-radius:9px}
+#controls #measureField button{padding:5px 10px;font-size:12px;min-height:26px;background:transparent;border-radius:7px}
+#controls #measureField button[aria-pressed=true]{background:white}
+#controls #measureField button:hover{color:#b43d11}
+#measure .charthead{flex-wrap:wrap;gap:3px}
+#app:has(#flowSpace:not([hidden],.focus) #right:not(.review)) #tools [data-tool="pen"]{display:none}
+#roiTools:not(:has(#roi-brush[aria-pressed=true],#roi-erase[aria-pressed=true])) #roi-size{display:none}
+#right:not(.review) .slice .panehead{padding:9px 11px 0;min-height:36px}
+#right:not(.review) .slice .panehead select{font-size:12px;padding:5px 23px 5px 10px;field-sizing:content}
+#right:not(.review) .slice .panehead small{font-variant-numeric:tabular-nums;white-space:nowrap}
+#roiTools select{margin:0 3px;font-size:12px;min-height:28px;padding-block:3px;padding-left:6px}
+#roiTools i{height:17px;width:1px;background:var(--line);margin:0 4px}
+#roiTools .roi-state{margin-left:auto;padding-right:5px;color:var(--sub);font-size:12px;white-space:nowrap}
+#roiTools .roi-state::after{content:'?';display:inline-grid;place-content:center;border:1px solid currentColor;height:13px;width:13px;border-radius:50%;font-size:10px}
+.roi-pointer{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:1.25px solid #ffd36b;border-radius:50%;background:#ffdc6818;box-shadow:0 0 0 1px #1514149c;min-width:3px;min-height:3px}
+.roi-pointer.erase{border-color:#ff8476;background:#ff847628}
+@container (max-width:655px){#roiTools .roi-state{display:none}}
+@container (max-width:570px){#roiTools button:not(#roi-contour) span{display:none}}
+@container (max-width:377px){#roiTools button{padding-inline:5px}#roiTools i{display:none}#roiTools #roi-contour svg{display:none}}
+@media(max-width:540px){
+ #autoTrackLabel{font-size:11px;gap:4px;padding-inline:0}
+ #measure #controls{gap:5px;padding-inline:8px}
+ #controls #measureField button{padding-inline:7px}
+ #controls #reverse svg{display:none}
+ #controls #reverse{padding-inline:5px;font-size:11px}
+ #controls #scope{min-width:0;padding-inline:5px 19px;background-position:right 4px center;max-width:100px}
+ #measure .charthead{font-size:11px}
+ #measure .charthead h2{font-size:13px}
+}
+@media(max-width:375px){
+ #controls #measureField button{padding-inline:4px}
+ #controls #scope{max-width:91px}
+}
+
+#curve{container-type:inline-size}
+#curve .charthead{flex-wrap:nowrap;padding:10px 0 4px;gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);flex:1;min-width:0;column-gap:8px}
+.metrics>div{white-space:nowrap;font-variant-numeric:tabular-nums}
+#curve .metrics h2{font-size:12px;color:#606168;font-weight:500;letter-spacing:0;line-height:1.3;margin:0 0 4px}
+#curve .metrics b{font-size:clamp(17px,3.1cqi,24px);font-weight:600}
+#curve .metrics #flowRead{color:#cf4818}
+.metrics span{font-size:11px}
+#flowMeta{display:grid;gap:3px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#flowStatus{color:#985100;font-weight:550;font-size:11px}
+#flowStatus:empty{display:none}
+@container(max-width:625px){
+ #curve .charthead{gap:4px}
+ #curve .charthead .group{gap:2px}
+ #curve .metrics h2,.metrics span,#flowMeta,#flowStatus{font-size:10px}
+ #curve .metrics b{font-size:16px}
+ #curve .metrics{column-gap:3px}
+ #curve #csv{padding-inline:4px}
+}
+@container(max-width:490px){
+ #curve .charthead{display:grid;grid-template-columns:1fr 27px;gap:2px}
+ #curve .charthead .group{display:contents}
+ #curve .metrics{grid-column:1/-1}
+ #curve #flowMeta{display:flex;align-items:center;gap:8px}
+ #curve #csv{min-height:21px;padding:2px}
+ #curve .metrics b{font-size:15px}
+ #curve .metrics span{display:block}
+}

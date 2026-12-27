@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>4D Flow Viewer</title><link rel="icon" type="image/png" href="@@PENGUIN@@">
+<style>@@STYLE@@</style></head>
+<body class="empty">
+
+<div id="welcome"><section id="dropzone"><img src="@@PENGUIN@@" alt=""><h1>Open a study</h1><p>Drop one or more DICOM folders or an H5 file.</p><div id="quickOpen"></div><small>{{LockKeyhole}} Files stay on this device</small></section></div>
+<div id="app"><header>
+ <div class="identity"><button id="caseInfo" title="Study details" aria-label="Study details"><img src="@@PENGUIN@@" alt="" width="44" height="44"><span id="caseName" hidden></span><span id="studyMeta"></span></button></div>
+ <nav class="seg" aria-label="Workspace"><button data-mode="dicom">{{Layers3}}DICOM Images</button><button data-mode="review">{{LayoutGrid}}4D Flow</button><button data-mode="measure" aria-pressed="true">{{ChartSpline}}<span id="modeName">Measurements</span></button></nav>
+ <div class="end group">
+  <button id="mapping" title="Image orientation and phase directions" aria-label="Orientation">{{Compass}}<span>Orientation</span><b id="mappingAlert" hidden>!</b></button>
+  <button id="tags" aria-label="DICOM Tags" title="DICOM Tags (T)">{{ListFilter}}<span>Tags</span></button>
+  <button id="export" title="Export" aria-label="Export">{{Share}}</button>
+  <button id="clearStudy" aria-label="Close study" title="Close study">{{X}}</button><button id="open" class="primary">{{FolderOpen}}Open</button>
+  <input id="h5file" hidden type="file" accept=".h5,.hdf5"><input id="folder" hidden type="file" webkitdirectory multiple>
+ </div>
+</header>
+<div class="toolbar">
+ <div class="group" id="tools" role="group" aria-label="Image tools">
+  <div id="mouseGuide" aria-label="Mouse controls"><span><b>Click</b> Position</span><span><b>Wheel</b> Slice</span><span><b>Ctrl + wheel</b> Zoom</span><span><b>Shift + drag</b> Pan</span><span><b>Middle drag</b> Window / level</span></div><i></i>
+  <button id="windowBtn" title="Window settings" aria-label="Window settings">{{SunMedium}}</button>
+  <button data-tool="ruler" title="Distance (L)">{{Ruler}}<span>Length</span></button>
+  <button data-tool="angle" title="Angle, click three points (A)">{{DraftingCompass}}<span>Angle</span></button>
+  <button data-tool="circle" title="Draw a circular ROI (C)">{{CircleDashed}}<span>Circle</span></button>
+  <button data-tool="pen" title="Draw a contour (F)">{{PenTool}}<span>Contour</span></button>
+ </div>
+ <div class="group" id="edits">
+  <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">{{Undo2}}</button><button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">{{Redo2}}</button>
+  <button id="clear" title="Remove measurements on this plane (Delete)" aria-label="Clear annotations">{{Trash2}}</button><i></i>
+  <button id="reset" title="Reset image view (R)" aria-label="Reset view">{{RotateCcw}}</button>
+  <button id="help" title="Help (?)" aria-label="Help">{{CircleHelp}}</button>
+ </div>
+</div>
+<div id="layout">
+<main id="flowSpace">
+ <section id="locator" class="scan">
+  <div class="panehead threehead"><select id="renderType" aria-label="3D rendering"><option value="mra">PC-MRA</option><option value="mag">Magnitude</option><option value="lines">Streamlines</option></select>
+  <div class="seg dark"><button id="cine" aria-pressed="true" title="Current cardiac phase">Cine</button><button id="mean" title="Time-averaged projection">Mean</button></div>
+  <div class="group"><button id="renderOptions" title="3D rendering settings" aria-label="3D settings">{{SlidersHorizontal}}</button><button id="expand" title="Expand or restore" aria-label="Expand projection">{{Expand}}</button></div></div>
+  <div class="canvasbox" id="projectBox"><canvas id="projection" aria-label="PC-MRA maximum intensity projection"></canvas><div class="rotation">{{MoveHorizontal}}<span id="degrees"></span></div><div id="bar"><span>High</span><i></i><span>Low</span></div><span id="mipNote"></span><div id="vectorStatus" hidden></div></div>
+  <div class="renderBar group">
+   <button id="overlay" aria-pressed="false" title="3D streamlines" aria-label="3D streamlines">{{Wind}}3D Lines</button>
+   <button id="lines2D" aria-pressed="false" title="In-plane streamlines" aria-label="2D streamlines">{{Wind}}2D Lines</button>
+
+   <span class="spacer"></span><button id="axis" title="Rotation axis">Z</button><button id="reset3d" title="Reset camera" aria-label="Reset camera">{{Focus}}</button><button id="palette" title="Projection and streamline colors">{{Palette}}<span id="mapRead">Gray</span></button>
+  </div>
+  <div class="locline"><button id="prevZ" aria-label="Previous slice">{{ChevronLeft}}</button><label for="layer"><span id="locTitle">Slice</span> <strong id="zRead"></strong></label><input id="layer" type="range" min="0" max="95" value="38" aria-label="Slice"><button id="nextZ" aria-label="Next slice">{{ChevronRight}}</button></div>
+ </section>
+ <div id="right">
+  <div id="slices">
+   <section class="scan slice" id="v0"><div class="panehead"><h2>Magnitude</h2><small></small></div><div class="canvasbox"><canvas aria-label="Magnitude"></canvas></div></section>
+   <section class="scan slice" id="v1"><div class="panehead"><h2>Through-plane</h2><small></small></div><div class="canvasbox"><canvas aria-label="Through-plane velocity"></canvas></div></section>
+   <section class="scan slice" id="v2"><div class="panehead"><h2>Vy</h2><small></small></div><div class="canvasbox"><canvas aria-label="Second velocity channel"></canvas></div></section>
+   <section class="scan slice" id="v3"><div class="panehead"><h2>Vz</h2><small></small></div><div class="canvasbox"><canvas aria-label="Third velocity channel"></canvas></div></section>
+  </div>
+  <section id="measure">
+   <div id="controls" class="group">
+    <button id="tilt" title="Set plane angles">{{SlidersHorizontal}}<span id="tiltLabel">Plane</span></button>
+    <button id="reverse" title="Reverse positive normal">{{ArrowUpDown}}<span id="normal">+Z</span></button>
+    <div class="spacer"></div><button id="shape" title="Contour settings">{{Spline}}<span id="shapeText">Circle</span></button>
+    <select id="scope" aria-label="Contour scope" title="Apply new contours to all phases or only the current phase"><option value="all">All phases</option><option value="phase" selected>This phase</option></select>
+   </div>
+   <div id="roiTools"></div>
+   <div id="curve">
+    <div class="charthead">
+     <div class="metrics">
+      <div title="Signed through-plane flow at this phase"><h2 id="flowHeading">Flow rate</h2><b id="flowRead">—</b> <span id="curveUnit">mL/s</span></div>
+      <div id="netMetric"><h2>Net flow</h2><b id="netFlow">—</b> <span>mL/beat</span></div>
+      <div title="Flow rate with the greatest absolute value, keeping its sign"><h2>Peak flow</h2><b id="peakFlow">—</b> <span>mL/s</span></div>
+      <div title="Maximum absolute through-plane velocity inside the contour across phases"><h2>Peak velocity</h2><b id="peakVelocity">—</b> <span>cm/s</span></div>
+     </div>
+     <div class="group"><div id="flowMeta"><span id="flowStatus"></span><span id="roiArea"></span></div><button id="csv" title="Export flow curve and summary" aria-label="Export CSV">{{Download}}</button></div>
+    </div>
+    <div class="canvasbox"><div id="startRoi" hidden><span>Trace the vessel to start a curve.</span><button id="beginDraw">{{PenTool}}Draw contour</button></div><canvas id="chart" aria-label="Flow by cardiac phase"></canvas></div>
+   </div>
+  </section>
+  <section id="probe">
+   <div id="viewPlane" class="seg" role="group" aria-label="Reformat images"><button data-plane="native" aria-label="Acquired slices" aria-pressed="true">Native</button><button data-plane="tra" aria-label="Transverse">TRA</button><button data-plane="cor" aria-label="Coronal">COR</button><button data-plane="sag" aria-label="Sagittal">SAG</button></div>
+   <span id="pixel"></span><span id="vector"></span><select id="phaseStyle" aria-label="Phase display" hidden><option value="source">DICOM phase</option><option value="velocity">Velocity</option></select><select id="phaseMap" aria-label="Phase colormap" title="Phase colormap"></select><button id="speed">Show speed</button>
+  </section>
+ </div>
+</main>
+<main id="rawSpace" hidden>
+ <aside id="library"><div class="libtitle"><h2>Series</h2></div><div id="seriesList"></div><div class="preBox"><small id="preProgress" role="status"></small><button id="loadStudy" hidden>Load full study</button></div></aside>
+ <div id="viewsBox">
+ <section class="scan" id="dicomView">
+   <div class="panehead"><h2 id="sourceName"></h2><button id="toggleMpr" aria-pressed="false" title="Toggle linked orthogonal views">{{PanelsTopLeft}}MPR</button><small id="sourceDims"></small><button id="fitRaw" title="Fit to view" aria-label="Fit to view">{{Scan}}</button></div>
+   <div class="canvasbox"><canvas id="raw" aria-label="DICOM image"></canvas><div id="rawLabel" hidden></div><div id="rawError" hidden></div></div>
+   <div class="rawStatus"><span id="rawProbe"></span><span id="rawWindow"></span></div>
+ </section>
+ <div id="mprSide" hidden>
+  <section class="scan"><div class="panehead"><h2 id="xzTitle">XZ</h2><small id="xzIndex"></small></div><div class="canvasbox"><canvas id="xzCanvas" aria-label="Column and slice reformat"></canvas></div></section>
+  <section class="scan"><div class="panehead"><h2 id="yzTitle">YZ</h2><small id="yzIndex"></small></div><div class="canvasbox"><canvas id="yzCanvas" aria-label="Row and slice reformat"></canvas></div></section>
+ </div>
+ <div id="mprTools"><span id="mprState"></span><button id="stackBack" title="Previous slice">{{ChevronLeft}}</button><span id="stackLabel"></span><input type="range" id="stackRange" min="0" max="1" value="0" aria-label="DICOM slice"><button id="stackNext" title="Next slice">{{ChevronRight}}</button></div>
+ </div>
+</main>
+<aside id="renderSheet" hidden><div class="title"><h2>Rendering</h2><button id="close3d" aria-label="Close settings">{{X}}</button></div><div id="renderInputs"></div></aside>
+<aside id="inspector" hidden>
+ <div class="title"><h2 id="tagHeading">DICOM Tags</h2><button id="closeTags" aria-label="Close Tags">{{X}}</button></div>
+ <div class="group" id="tagSource"><select id="tagSeries" aria-label="Tag series"></select><input type="number" min="1" id="tagIndex" aria-label="Source frame number" title="Source frame number"></div>
+ <p id="tagNote"></p>
+ <div id="searchbox">{{Search}}<input id="search" type="search" placeholder="Search tags, names, or values" aria-label="Search tags"></div>
+ <div class="group" id="tagTools"><span id="tagCount"></span><label><input type="checkbox" id="privateOnly">Private only</label></div>
+ <div class="tagScroll"><table><thead><tr><th>Tag</th><th>VR</th><th>Name &amp; value</th></tr></thead><tbody id="tagRows"></tbody></table></div>
+</aside>
+</div>
+<footer>
+ <div class="group playgroup">
+ <button id="prev" aria-label="Previous frame" title="Previous frame">{{SkipBack}}</button><button id="play" title="Play or pause (Space)" aria-label="Play">{{Play}}</button><button id="next" title="Next frame" aria-label="Next frame">{{SkipForward}}</button>
+ </div>
+ <div id="timeRead"><span id="timeLabel">Phase</span> <strong id="frame"></strong></div>
+ <input id="time" type="range" aria-label="Current frame" min="0" max="19" value="3">
+ <span id="ms"></span><select id="rate" aria-label="Playback speed"><option value="4">4 fps</option><option value="8" selected>8 fps</option><option value="12">12 fps</option><option value="20">20 fps</option></select>
+</footer>
+<div id="status"><span id="tips"></span><span id="sampling"></span></div>
+</div>
+<dialog id="modal"><div class="title"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">{{X}}</button></div><div id="body"></div></dialog>
+<div id="loading" role="status"><div class="spinner"></div><span>Opening study…</span><button id="cancelRead" hidden>Cancel</button></div><div id="toast" role="status" hidden></div>
+<template id="openPanel"><div class="actions">
+ <button data-input="folder">{{FolderOpen}}<span>DICOM folders</span></button>
+ <button data-input="h5file">{{Database}}<span>H5 file</span></button>
+</div></template>
+<template id="manual">
+ <p><b>DICOM Images</b> · Drop one or more folders. Check Orientation to correct unrecognized series. Use MPR to locate the same point in three views.</p>
+ <p><b>4D Flow</b> · Native follows the acquisition. TRA, COR and SAG reslice through the selected point using patient coordinates. Velocity labels refer to the original encodings. Cine follows the cardiac phase. Mean uses the time average. Use Orientation to check both image axes and velocity signs.</p>
+ <p><b>Measurements</b> · Drag the center to position the plane, the arrow to move along the normal and the U or V handles to tilt. In the reference views, drag cyan centers to move and orange tips to tilt. Drag the background to orbit. Scroll on either image to step along the plane normal. Click to choose a point. Drag to trace a contour in either image. Local centers on the selected point and Fit shows the full plane. Refine follows a local edge. Auto track follows the contour through the other phases. Review each contour. Speed is the 3D magnitude. Through-plane is signed along the plane normal. Phase AP, HF and RL are positive toward posterior, feet and left.</p>
+ <p><b>Streamlines</b> · 3D Lines integrates the current velocity field. 2D Lines follows its in-plane projection. Auto sets the density, speed and magnitude cutoffs. Adjust the two target counts in Rendering. Paths stop at low speed, low magnitude, sharp turns or volume boundaries.</p>
+ <p><b>Controls</b> · Click to position. Scroll to change slices or hold Ctrl while scrolling to zoom. Shift and left-drag pans. Drag the middle button horizontally for width and vertically for level. Drag on the 3D view to rotate. Press Space to play and R to reset.</p>
+ <p><b>Flow rate</b> integrates signed through-plane velocity over the contour. Net flow integrates the curve over one beat, including the interval to the next first phase. With RR alone, ≈ indicates equally spaced phases. A missing RR, incomplete cycle or inconsistent timing leaves net flow blank.</p>
+ <p><b>Peak flow</b> retains the sign of the largest absolute flow rate. Peak velocity is the maximum absolute through-plane velocity in the contour. Partial curves report peaks over valid phases. Reversing the normal changes the signs of flow rate, net flow and peak flow.</p>
+ <p>Auto track preserves manual contours. Select All phases to share one contour. Check geometry, units and polarity in Orientation before interpreting a preview. Research use only.</p>
+</template>
+<template id="icons"><span id="icoPlay">{{Play}}</span><span id="icoPause">{{Pause}}</span><span id="icoMax">{{Expand}}</span><span id="icoMin">{{Shrink}}</span></template>
+<script id="licences" type="text/plain">@@NOTICES@@</script>
+<script>@@PARSER@@</script>
+<script>@@APP@@</script>
+</body></html>
+
